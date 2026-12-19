@@ -1,53 +1,803 @@
+
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b0e14"><title>K-GOLD PRO | XAUUSD Intelligence</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-GOLD PRO | XAUUSD Intelligence</title>
+
 <style>
-:root{--bg:#0b0e14;--panel:#121722;--panel2:#171e2b;--text:#edf1f7;--muted:#8d99aa;--line:#252e3d;--gold:#e7b84b;--blue:#5d9cff;--green:#25c58a;--red:#f06b72;--shadow:0 14px 40px #0005}
-[data-theme="light"]{--bg:#f3f5f8;--panel:#fff;--panel2:#f7f8fb;--text:#182131;--muted:#687589;--line:#e4e8ef;--gold:#b98519;--blue:#286bd1;--green:#138a62;--red:#d34c55;--shadow:0 12px 32px #25334a12}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,Segoe UI,Arial}.app{max-width:1440px;margin:auto;padding:22px}.top,.brand,.actions,.hero,.section,.signal-head,.chart-controls{display:flex;align-items:center;justify-content:space-between;gap:12px}.top{margin-bottom:22px}.brand{justify-content:flex-start}.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#f5d77e,#a66b12);display:grid;place-items:center;color:#17120a;font-weight:1000;font-size:24px}.brand h1{font-size:20px;letter-spacing:2px;margin:0}.brand small{color:var(--muted);letter-spacing:1.5px}.actions{flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 13px;border-radius:10px;cursor:pointer}.btn.gold{background:linear-gradient(120deg,#e8bf5c,#c58b24);border:0;color:#17120a;font-weight:800}.btn.active{border-color:var(--gold);color:var(--gold)}.hero{margin:18px 0 20px;align-items:flex-end}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h2{font-size:clamp(25px,4vw,36px);margin:5px 0}.hero p{margin:0;color:var(--muted)}.status{display:flex;gap:8px;align-items:center;border:1px solid var(--line);padding:8px 12px;border-radius:30px;color:var(--muted);white-space:nowrap}.dot{width:8px;height:8px;background:var(--red);border-radius:50%}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:var(--shadow);min-width:0}.metric{grid-column:span 3}.label{color:var(--muted);font-size:12px}.value{font-size:25px;font-weight:800;margin:8px 0 2px}.sub{color:var(--muted);font-size:12px}.up{color:var(--green)}.down{color:var(--red)}.section{margin-bottom:14px}.section h3{margin:0;font-size:15px}.tag{font-size:10px;font-weight:800;letter-spacing:.8px;padding:5px 8px;border-radius:6px;background:var(--panel2);color:var(--muted)}.chart-card{grid-column:span 8}.signals-card{grid-column:span 4}.chart-controls{justify-content:flex-end;flex-wrap:wrap}.chart-wrap{height:300px;position:relative}.chart-wrap canvas{width:100%;height:100%;display:block}.chart-foot{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:8px}.signal{padding:13px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--panel2)}.signal p{margin:8px 0;color:var(--muted);font-size:12px}.signal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;font-size:11px}.signal-grid b{display:block;color:var(--text);font-size:12px;margin-top:2px}.buy{color:var(--green);font-weight:900}.sell{color:var(--red);font-weight:900}.wait{color:var(--gold);font-weight:900}.table-card{grid-column:span 8}.analysis-card{grid-column:span 4}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th,td{padding:11px 9px;border-bottom:1px solid var(--line);font-size:12px}th{color:var(--muted);font-weight:600}.notice{grid-column:span 12;color:var(--muted);font-size:12px;border-color:#c99a3740}.notice b{color:var(--gold)}.analysis-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}.mini{padding:11px;background:var(--panel2);border-radius:10px}.mini b{display:block;font-size:17px;margin-top:4px}.muted{color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 5px}.modal-bg{position:fixed;inset:0;background:#0009;display:none;place-items:center;padding:18px;z-index:5}.modal-bg.show{display:grid}.modal{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}.modal p{color:var(--muted);font-size:12px}.close{float:right;background:none;border:0;color:var(--muted);font-size:20px}
-@media(max-width:900px){.metric{grid-column:span 6}.chart-card,.signals-card,.table-card,.analysis-card{grid-column:span 12}}@media(max-width:560px){.app{padding:13px}.top{align-items:flex-start}.hero{align-items:flex-start;flex-direction:column}.metric{grid-column:span 6}.value{font-size:21px}.card{padding:14px}.chart-wrap{height:250px}}
-</style></head>
-<body><div class="app">
-<header class="top"><div class="brand"><div class="logo">K</div><div><h1>K-GOLD <span style="color:var(--gold)">PRO</span></h1><small>XAUUSD INTELLIGENCE</small></div></div><div class="actions"><button class="btn" id="langBtn">ខ្មែរ / EN</button><button class="btn" id="themeBtn">☀ / ☾</button><button class="btn" id="loginBtn">Login</button><button class="btn gold" id="adminBtn">Admin</button></div></header>
-<section class="hero"><div><div class="eyebrow" data-en="Gold market overview" data-kh="ទិដ្ឋភាពទីផ្សារមាស">Gold market overview</div><h2 data-en="Trade with clarity." data-kh="ជួញដូរដោយភាពច្បាស់លាស់។">Trade with clarity.</h2><p data-en="Live XAUUSD market data and rule-based technical analysis." data-kh="ទិន្នន័យ XAUUSD ផ្ទាល់ និងការវិភាគបច្ចេកទេសតាមច្បាប់។">Live XAUUSD market data and rule-based technical analysis.</p></div><div class="status"><span class="dot" id="feedDot"></span><span id="feedStatus">Connecting to MT5...</span></div></section>
-<section class="grid">
-<div class="card metric"><div class="label">Gold price · MT5 Bid</div><div class="value" id="bid">Loading...</div><div class="sub" id="ask">Ask: --</div></div>
-<div class="card metric"><div class="label" data-en="Market signal" data-kh="សញ្ញាទីផ្សារ">Market signal</div><div class="value wait" id="signalBadge">WAIT</div><div class="sub" id="signalReason">Waiting for analysis...</div></div>
-<div class="card metric"><div class="label">RSI (14)</div><div class="value" id="rsi">--</div><div class="sub">Closed candle · selected timeframe</div></div>
-<div class="card metric"><div class="label">EMA 20 / EMA 50</div><div class="value" id="emaState">--</div><div class="sub" id="emaValues">--</div></div>
-<div class="card chart-card"><div class="section"><h3>XAUUSD · Live Candlestick Chart</h3><div class="chart-controls"><button class="btn tf active" data-tf="M15">M15</button><button class="btn tf" data-tf="H1">H1</button><button class="btn tf" data-tf="H4">H4</button></div></div><div class="chart-wrap"><canvas id="chart"></canvas></div><div class="chart-foot"><span>● Green = bullish</span><span>● Red = bearish</span><span id="chartStatus">Waiting for candles</span></div></div>
-<div class="card signals-card"><div class="section"><h3 data-en="Current setup" data-kh="សញ្ញាបច្ចុប្បន្ន">Current setup</h3><span class="tag">RULE BASED</span></div><div class="signal"><div class="signal-head"><b id="setupDirection" class="wait">WAIT</b><span class="tag" id="setupTf">M15</span></div><p id="setupReason">Waiting for MT5 data.</p><div class="signal-grid"><div>Entry<b id="entry">--</b></div><div>Stop loss<b id="sl">--</b></div><div>Take profit<b id="tp">--</b></div></div></div><p class="muted" style="font-size:11px">Signals use EMA20/EMA50 and RSI14 on the last closed candle. This is an educational rule-based indicator, not a guarantee or financial advice.</p></div>
-<div class="card table-card"><div class="section"><h3 data-en="Signal history" data-kh="ប្រវត្តិសញ្ញា">Signal history</h3><span class="tag">SAVED LOCALLY</span></div><div class="table-wrap"><table><thead><tr><th>TIME (UTC)</th><th>TF</th><th>SIGNAL</th><th>ENTRY</th><th>SL</th><th>TP</th><th>RSI</th></tr></thead><tbody id="historyBody"><tr><td colspan="7" class="muted">No signals saved yet.</td></tr></tbody></table></div></div>
-<div class="card analysis-card"><div class="section"><h3>Analysis details</h3><span class="tag" id="analysisTf">M15</span></div><div class="analysis-stats"><div class="mini"><span class="label">EMA 20</span><b id="ema20">--</b></div><div class="mini"><span class="label">EMA 50</span><b id="ema50">--</b></div><div class="mini"><span class="label">RSI 14</span><b id="rsi2">--</b></div><div class="mini"><span class="label">Last closed</span><b id="lastClose">--</b></div></div><p class="muted" id="updated" style="font-size:11px;margin-top:14px">Not updated yet.</p></div>
-<div class="card notice"><b>Important:</b> This version provides live quotes, candles and an example technical signal engine only. It does not place trades. Historical signals are stored in a local SQLite file on this PC. Keep MT5 and the PC running. The local Flask API is not secured for public internet access.</div>
-</section><footer>© 2026 K-GOLD PRO · XAUUSD analysis dashboard · Trading involves risk.</footer></div>
-<div class="modal-bg" id="modal"><div class="modal"><button class="close" id="closeModal">×</button><h3 id="modalTitle">Feature not enabled</h3><p id="modalText">Secure user accounts and admin permissions require a dedicated authentication backend. This local demo does not collect passwords.</p></div></div>
+:root{
+--bg:#0b0e14;--panel:#121722;--panel2:#171e2b;
+--text:#edf2fa;--muted:#8e9bad;--line:#273244;
+--gold:#e8b84d;--green:#21c58e;--red:#f06b73;
+--blue:#68a9ff;--shadow:0 12px 35px #0004
+}
+[data-theme="light"]{
+--bg:#eef2f7;--panel:#fff;--panel2:#f4f6fa;
+--text:#172033;--muted:#66738a;--line:#dce2eb;
+--gold:#a87508;--green:#07885f;--red:#cf3f4b;
+--blue:#286fc4;--shadow:0 10px 25px #26334a12
+}
+*{box-sizing:border-box}
+body{
+margin:0;background:var(--bg);color:var(--text);
+font:14px/1.5 Inter,Segoe UI,Arial,sans-serif
+}
+header{
+padding:15px 4%;display:flex;align-items:center;
+justify-content:space-between;gap:15px;
+border-bottom:1px solid var(--line);background:var(--panel)
+}
+.brand{font-size:20px;font-weight:900;letter-spacing:1px}
+.brand span{color:var(--gold)}
+.sub{font-size:10px;color:var(--muted);letter-spacing:2px}
+.actions,.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select{
+border:1px solid var(--line);background:var(--panel2);
+color:var(--text);padding:10px 13px;border-radius:9px;
+cursor:pointer;font-weight:700
+}
+button.primary{background:var(--gold);color:#151515;border-color:var(--gold)}
+button:disabled{opacity:.5;cursor:wait}
+main{max-width:1450px;margin:auto;padding:22px 4% 50px}
+.topline{
+display:flex;justify-content:space-between;align-items:center;
+gap:12px;flex-wrap:wrap;margin-bottom:16px
+}
+.status{color:var(--muted);font-size:12px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;
+background:var(--red);margin-right:6px}
+.dot.ok{background:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.card{
+background:var(--panel);border:1px solid var(--line);
+border-radius:15px;padding:17px;box-shadow:var(--shadow);min-width:0
+}
+.span-3{grid-column:span 3}
+.span-4{grid-column:span 4}
+.span-5{grid-column:span 5}
+.span-7{grid-column:span 7}
+.span-8{grid-column:span 8}
+.span-12{grid-column:span 12}
+.label{
+font-size:11px;color:var(--muted);
+text-transform:uppercase;letter-spacing:1.2px
+}
+.big{font-size:29px;font-weight:850;margin-top:6px}
+.gold{color:var(--gold)}
+.muted{color:var(--muted)}
+.green{color:var(--green)}
+.red{color:var(--red)}
+.signal{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.signal-word{font-size:34px;font-weight:900;letter-spacing:1px}
+.pill{border-radius:999px;padding:5px 10px;background:var(--panel2);font-size:11px;font-weight:800}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:15px}
+.metric{background:var(--panel2);padding:11px;border-radius:10px}
+.metric b{display:block;font-size:16px;margin-top:4px}
+.chart-wrap{height:340px;position:relative;margin-top:12px}
+canvas{width:100%;height:100%;display:block}
+.tfgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+.tf{background:var(--panel2);padding:12px;border-radius:10px}
+.tf b{display:block;font-size:18px;margin-top:5px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.kv:last-child{border:0}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.chip{padding:6px 9px;border-radius:8px;background:var(--panel2);font-size:11px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:700}
+.scorebar{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;margin-top:8px}
+.scorebar i{display:block;height:100%;background:var(--gold);border-radius:99px}
+.notice{font-size:11px;color:var(--muted);margin-top:13px;line-height:1.6}
+.error{color:var(--red);font-size:12px;margin-top:8px;white-space:pre-wrap}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:24px}
+@media(max-width:900px){
+.span-3,.span-4,.span-5,.span-7,.span-8{grid-column:span 6}
+}
+@media(max-width:600px){
+header{align-items:flex-start;flex-direction:column}
+.span-3,.span-4,.span-5,.span-7,.span-8,.span-12{grid-column:span 12}
+.metrics{grid-template-columns:repeat(2,1fr)}
+.chart-wrap{height:270px}
+.big{font-size:25px}
+main{padding:15px 12px 35px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div>
+<div class="brand">K-<span>GOLD</span> PRO</div>
+<div class="sub">XAUUSD INTELLIGENCE TERMINAL</div>
+</div>
+
+<div class="actions">
+<button id="langBtn">ខ្មែរ / EN</button>
+<button id="themeBtn">☀ / ☾</button>
+<button id="notifyBtn">Enable Alerts</button>
+</div>
+</header>
+
+<main>
+
+<div class="topline">
+<div>
+<div style="font-size:19px;font-weight:800"
+data-en="Gold market overview" data-kh="ទិដ្ឋភាពទីផ្សារមាស">
+Gold market overview
+</div>
+<div class="status">
+<span class="dot" id="connectionDot"></span>
+<span id="connectionText">Connecting to MT5 bridge…</span>
+· <span id="symbolText">XAUUSDc</span>
+</div>
+</div>
+
+<div class="toolbar">
+<select id="timeframe">
+<option>M15</option>
+<option>H1</option>
+<option>H4</option>
+</select>
+<button class="primary" id="getSignal">GET SIGNAL</button>
+<button id="autoBtn">LIVE AUTO: OFF</button>
+</div>
+</div>
+
+<div class="grid">
+
+<section class="card span-3">
+<div class="label">Gold price · MT5 Bid</div>
+<div class="big gold" id="bid">--</div>
+<div class="muted" id="ask">Ask: --</div>
+</section>
+
+<section class="card span-3">
+<div class="label">Market signal</div>
+<div class="signal">
+<div class="signal-word" id="direction">--</div>
+<span class="pill" id="score">Score --</span>
+</div>
+<div class="scorebar"><i id="scoreFill" style="width:0%"></i></div>
+<div class="muted" id="signalTime" style="margin-top:9px">
+Waiting for analysis
+</div>
+</section>
+
+<section class="card span-3">
+<div class="label">RSI (14)</div>
+<div class="big" id="rsi">--</div>
+<div class="muted">Closed candle</div>
+</section>
+
+<section class="card span-3">
+<div class="label">EMA 20 / EMA 50</div>
+<div class="big" id="emaBias">--</div>
+<div class="muted" id="emaValues">--</div>
+</section>
+
+<section class="card span-8">
+<div class="toolbar" style="justify-content:space-between">
+<div>
+<div style="font-weight:800">XAUUSDc · Candlestick chart</div>
+<div class="muted" style="font-size:11px">Closed candles · EMA20 / EMA50</div>
+</div>
+<span class="pill" id="chartTf">M15</span>
+</div>
+<div class="chart-wrap">
+<canvas id="chart"></canvas>
+</div>
+</section>
+
+<section class="card span-4">
+<div style="font-weight:800">Smart trade plan</div>
+<div class="metrics">
+<div class="metric"><span class="label">Entry</span><b id="entry">--</b></div>
+<div class="metric"><span class="label">Stop loss</span><b id="sl">--</b></div>
+<div class="metric"><span class="label">Take profit</span><b id="tp">--</b></div>
+</div>
+<div class="notice">
+ATR-based reference levels only. WAIT signals do not provide entry, SL or TP.
+</div>
+<div class="error" id="analysisError"></div>
+</section>
+
+<section class="card span-7">
+<div style="font-weight:800">Multi-timeframe confirmation</div>
+<div class="tfgrid">
+<div class="tf">
+<span class="label">M15</span>
+<b id="mtfM15">--</b>
+<span class="muted" id="mtfM15Score">Score --</span>
+</div>
+<div class="tf">
+<span class="label">H1</span>
+<b id="mtfH1">--</b>
+<span class="muted" id="mtfH1Score">Score --</span>
+</div>
+<div class="tf">
+<span class="label">H4</span>
+<b id="mtfH4">--</b>
+<span class="muted" id="mtfH4Score">Score --</span>
+</div>
+</div>
+<div class="kv" style="margin-top:12px">
+<span>Consensus</span>
+<b id="consensus">--</b>
+</div>
+</section>
+
+<section class="card span-5">
+<div style="font-weight:800">Indicator dashboard</div>
+<div class="kv"><span>MACD histogram</span><b id="macd">--</b></div>
+<div class="kv"><span>ADX (14)</span><b id="adx">--</b></div>
+<div class="kv"><span>ATR (14)</span><b id="atr">--</b></div>
+<div class="kv"><span>Market structure</span><b id="structure">--</b></div>
+</section>
+
+<section class="card span-4">
+<div style="font-weight:800">Support & resistance</div>
+<div class="kv"><span>Resistance</span><b id="resistance">--</b></div>
+<div class="kv"><span>Support</span><b id="support">--</b></div>
+<div class="kv"><span>Day open</span><b id="dayOpen">--</b></div>
+<div class="kv"><span>Previous day high</span><b id="pdh">--</b></div>
+<div class="kv"><span>Previous day low</span><b id="pdl">--</b></div>
+</section>
+
+<section class="card span-4">
+<div style="font-weight:800">Smart money concepts</div>
+<div class="kv"><span>Liquidity sweep</span><b id="sweep">--</b></div>
+<div class="kv"><span>Fair value gap</span><b id="fvg">--</b></div>
+<div class="kv"><span>Order block candidate</span><b id="ob">--</b></div>
+<div class="notice">
+Zones are rule-based approximations, not institutional order-flow data.
+</div>
+</section>
+
+<section class="card span-4">
+<div style="font-weight:800">Candlestick scanner</div>
+<div class="chips" id="patterns">
+<span class="chip">Scanning…</span>
+</div>
+<div class="notice">
+Engulfing and pin-bar patterns are checked on the last fully closed candle.
+</div>
+</section>
+
+<section class="card span-12">
+<div style="font-weight:800;margin-bottom:10px">Signal reasons</div>
+<div class="chips" id="reasons">
+<span class="chip">Waiting for signal…</span>
+</div>
+</section>
+
+<section class="card span-12">
+<div style="font-weight:800;margin-bottom:10px">Signal history</div>
+<div style="overflow:auto">
+<table>
+<thead>
+<tr>
+<th>Time</th><th>TF</th><th>Signal</th>
+<th>Score</th><th>Entry</th><th>SL</th><th>TP</th>
+</tr>
+</thead>
+<tbody id="history">
+<tr><td colspan="7" class="muted">No saved signals yet</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+</div>
+
+<div class="notice">
+K-GOLD PRO is an analytical tool, not financial advice.
+Signals are rule-based and can be wrong.
+Scores measure indicator confluence, not probability or win rate.
+Keep MT5 and the local bridge running for live data.
+Browser alerts require permission.
+</div>
+
+</main>
+
+<footer>K-GOLD PRO · Personal XAUUSD analysis dashboard</footer>
+
 <script>
-const API='http://127.0.0.1:5000';let timeframe='M15',candles=[];
-const $=id=>document.getElementById(id);
-$('themeBtn').onclick=()=>document.documentElement.dataset.theme=document.documentElement.dataset.theme==='light'?'dark':'light';
-$('langBtn').onclick=()=>{let kh=document.documentElement.lang!=='km';document.documentElement.lang=kh?'km':'en';document.querySelectorAll('[data-en]').forEach(e=>e.textContent=kh?e.dataset.kh:e.dataset.en)};
-function modal(title,text){$('modalTitle').textContent=title;$('modalText').textContent=text;$('modal').classList.add('show')}
-$('loginBtn').onclick=()=>modal('Login not enabled','Secure email or Google authentication is not configured in this local version. Do not enter a real password.');
-$('adminBtn').onclick=()=>modal('Admin not enabled','A secure server-side user system and role permissions must be configured before enabling admin access.');
-$('closeModal').onclick=()=>$('modal').classList.remove('show');$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.remove('show')};
-document.querySelectorAll('.tf').forEach(b=>b.onclick=()=>{timeframe=b.dataset.tf;document.querySelectorAll('.tf').forEach(x=>x.classList.toggle('active',x===b));refreshAll()});
-function fmt(v){return v==null?'--':Number(v).toFixed(2)}
-async function get(path){let r=await fetch(API+path,{cache:'no-store'});let j=await r.json();if(!r.ok||j.error)throw Error(j.error||('HTTP '+r.status));return j}
-function setConnected(ok,msg){$('feedStatus').textContent=msg;$('feedDot').style.background=ok?'var(--green)':'var(--red)';$('feedDot').style.boxShadow=ok?'0 0 12px var(--green)':'0 0 12px var(--red)'}
-async function refreshPrice(){try{let d=await get('/gold');$('bid').textContent=fmt(d.bid);$('ask').textContent='Ask: '+fmt(d.ask);setConnected(true,'MT5 connected · '+d.symbol)}catch(e){$('bid').textContent='Unavailable';$('ask').textContent='Ask: --';setConnected(false,'MT5 connection failed');console.error(e)}}
-function drawChart(){let c=$('chart'),rect=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=Math.max(1,Math.floor(rect.width*dpr));c.height=Math.max(1,Math.floor(rect.height*dpr));let x=c.getContext('2d');x.scale(dpr,dpr);let w=rect.width,h=rect.height;x.clearRect(0,0,w,h);if(!candles.length){x.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--muted');x.fillText('Waiting for MT5 candles...',15,25);return}
-let up=getComputedStyle(document.documentElement).getPropertyValue('--green'),dn=getComputedStyle(document.documentElement).getPropertyValue('--red'),grid=getComputedStyle(document.documentElement).getPropertyValue('--line'),muted=getComputedStyle(document.documentElement).getPropertyValue('--muted');
-let lo=Math.min(...candles.map(v=>v.low)),hi=Math.max(...candles.map(v=>v.high)),pad=(hi-lo)*.08||1;lo-=pad;hi+=pad;let left=55,right=12,top=12,bottom=24,plotW=w-left-right,plotH=h-top-bottom;
-x.strokeStyle=grid;x.fillStyle=muted;x.font='10px sans-serif';for(let i=0;i<5;i++){let y=top+i*plotH/4,price=hi-i*(hi-lo)/4;x.beginPath();x.moveTo(left,y);x.lineTo(w-right,y);x.stroke();x.fillText(price.toFixed(2),3,y+3)}
-let step=plotW/candles.length,cw=Math.max(2,Math.min(10,step*.62));candles.forEach((v,i)=>{let xx=left+i*step+step/2,yo=top+(hi-v.open)/(hi-lo)*plotH,yc=top+(hi-v.close)/(hi-lo)*plotH,yh=top+(hi-v.high)/(hi-lo)*plotH,yl=top+(hi-v.low)/(hi-lo)*plotH,color=v.close>=v.open?up:dn;x.strokeStyle=color;x.fillStyle=color;x.beginPath();x.moveTo(xx,yh);x.lineTo(xx,yl);x.stroke();let bh=Math.max(1,Math.abs(yc-yo));x.fillRect(xx-cw/2,Math.min(yo,yc),cw,bh)});
-let last=candles[candles.length-1];x.fillStyle=muted;x.fillText(new Date(last.time*1000).toLocaleString(),left,h-5)}
-async function refreshChart(){try{let d=await get('/candles?timeframe='+timeframe);candles=Array.isArray(d)?d:(Array.isArray(d.candles)?d.candles:[]);$('chartStatus').textContent=candles.length+' candles · '+timeframe;drawChart()}catch(e){candles=[];$('chartStatus').textContent='Candle feed error: '+e.message;drawChart();console.error(e)}}
-function directionClass(d){return d==='BUY'?'buy':d==='SELL'?'sell':'wait'}
-async function refreshAnalysis(){try{let d=await get('/signals?timeframe='+timeframe);let s=d.current||d.analysis||d;if(!s||!s.direction)throw Error('Signal data is missing direction.');$('signalBadge').textContent=s.direction;$('signalBadge').className='value '+directionClass(s.direction);$('signalReason').textContent=s.reason||'Rule-based analysis updated.';$('setupDirection').textContent=s.direction;$('setupDirection').className=directionClass(s.direction);$('setupTf').textContent=timeframe;$('setupReason').textContent=s.reason||'Rule-based analysis updated.';$('entry').textContent=fmt(s.entry);$('sl').textContent=fmt(s.stop_loss);$('tp').textContent=fmt(s.take_profit);$('rsi').textContent=fmt(s.rsi);$('rsi2').textContent=fmt(s.rsi);$('emaState').textContent=s.ema20>s.ema50?'Bullish':s.ema20<s.ema50?'Bearish':'Neutral';$('emaValues').textContent='20: '+fmt(s.ema20)+' · 50: '+fmt(s.ema50);$('ema20').textContent=fmt(s.ema20);$('ema50').textContent=fmt(s.ema50);$('lastClose').textContent=fmt(s.entry);$('analysisTf').textContent=timeframe;$('updated').textContent='Updated: '+(s.updated_at?new Date(s.updated_at).toLocaleString():'--')+' · Closed candle';let history=[];try{history=await get('/history?timeframe='+timeframe)}catch(historyError){console.warn('History unavailable:',historyError)}renderHistory(Array.isArray(history)?history:(d.history||[]))}catch(e){$('signalBadge').textContent='--';$('signalReason').textContent=e.message;$('setupReason').textContent=e.message;console.error(e)}}
-function renderHistory(rows){$('historyBody').innerHTML='';if(!rows.length){$('historyBody').innerHTML='<tr><td colspan="7" class="muted">No confirmed BUY/SELL signals saved yet.</td></tr>';return}rows.forEach(r=>{let tr=document.createElement('tr'),vals=[new Date(r.created_at).toLocaleString(),r.timeframe,r.direction,fmt(r.entry),fmt(r.stop_loss),fmt(r.take_profit),fmt(r.rsi)];vals.forEach((v,i)=>{let td=document.createElement('td');td.textContent=v;if(i===2)td.className=directionClass(r.direction);tr.appendChild(td)});$('historyBody').appendChild(tr)})}
-async function refreshAll(){await Promise.all([refreshPrice(),refreshChart(),refreshAnalysis()])}
-refreshAll();setInterval(refreshPrice,5000);setInterval(()=>{refreshChart();refreshAnalysis()},15000);window.addEventListener('resize',drawChart);
-</script></body></html>
+const API = 'http://127.0.0.1:5000';
+
+let autoMode = false;
+let autoTimer = null;
+let candles = [];
+let currentAnalysis = null;
+let lang = 'en';
+let lastAlertKey = '';
+
+const $ = id => document.getElementById(id);
+
+const fmt = (value, digits = 2) => {
+    if (value === null || value === undefined ||
+        !Number.isFinite(Number(value))) return '--';
+
+    return Number(value).toFixed(digits);
+};
+
+const setText = (id, value) => {
+    $(id).textContent = value;
+};
+
+async function api(path) {
+    const response = await fetch(API + path, {
+        cache: 'no-store'
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.error || 'Bridge request failed');
+    }
+
+    return data;
+}
+
+function colorSignal(value) {
+    if (value === 'BUY') return 'green';
+    if (value === 'SELL') return 'red';
+    return '';
+}
+
+
+// ---------------- SIGNAL DISPLAY ----------------
+
+function displaySignal(a) {
+    currentAnalysis = a;
+
+    setText('direction', a.direction);
+    $('direction').className =
+        'signal-word ' + colorSignal(a.direction);
+
+    setText('score', 'Score ' + a.score + '/100');
+
+    $('scoreFill').style.width =
+        Math.max(0, Math.min(100, a.score)) + '%';
+
+    setText(
+        'signalTime',
+        'Closed candle · ' +
+        new Date(a.candle_time * 1000).toLocaleString()
+    );
+
+    setText('rsi', fmt(a.rsi));
+
+    setText(
+        'emaBias',
+        a.ema20 > a.ema50 ? 'Bullish' :
+        a.ema20 < a.ema50 ? 'Bearish' : 'Neutral'
+    );
+
+    setText(
+        'emaValues',
+        '20: ' + fmt(a.ema20) +
+        ' · 50: ' + fmt(a.ema50)
+    );
+
+    setText('entry', fmt(a.entry));
+    setText('sl', fmt(a.stop_loss));
+    setText('tp', fmt(a.take_profit));
+
+    setText('macd', fmt(a.macd_hist, 3));
+    setText('adx', fmt(a.adx));
+    setText('atr', fmt(a.atr));
+
+    setText('structure', a.structure || '--');
+
+    setText('resistance', fmt(a.resistance));
+    setText('support', fmt(a.support));
+
+    setText('dayOpen', fmt(a.day_open));
+    setText('pdh', fmt(a.previous_day_high));
+    setText('pdl', fmt(a.previous_day_low));
+
+    setText('sweep', a.liquidity_sweep || 'none');
+
+    setText(
+        'fvg',
+        a.fvg && a.fvg.type !== 'none'
+            ? a.fvg.type + ' · ' +
+              fmt(a.fvg.low) + '–' + fmt(a.fvg.high)
+            : 'None detected'
+    );
+
+    setText(
+        'ob',
+        a.order_block
+            ? a.order_block.type + ' · ' +
+              fmt(a.order_block.low) + '–' +
+              fmt(a.order_block.high)
+            : 'None detected'
+    );
+
+    const patterns = Object.entries(a.patterns || {})
+        .filter(item => item[1])
+        .map(item => item[0].replaceAll('_', ' '));
+
+    $('patterns').innerHTML = (
+        patterns.length ? patterns : ['No confirmed pattern']
+    ).map(name => '<span class="chip">' + name + '</span>').join('');
+
+    const reasons = a.reasons && a.reasons.length
+        ? a.reasons
+        : ['No strong confluence — WAIT'];
+
+    $('reasons').innerHTML = reasons
+        .map(reason => '<span class="chip">' + reason + '</span>')
+        .join('');
+
+    checkAlert(a);
+}
+
+
+// ---------------- BROWSER ALERTS ----------------
+
+function checkAlert(a) {
+    if (!('Notification' in window)) return;
+    if (Notification.permission !== 'granted') return;
+    if (a.direction === 'WAIT') return;
+
+    const key = [
+        a.timeframe,
+        a.direction,
+        a.candle_time
+    ].join('-');
+
+    if (key === lastAlertKey) return;
+
+    lastAlertKey = key;
+
+    new Notification('K-GOLD PRO · ' + a.direction, {
+        body:
+            a.timeframe +
+            ' · Score ' + a.score + '/100' +
+            ' · Entry ' + fmt(a.entry)
+    });
+}
+
+
+// ---------------- LIVE PRICE ----------------
+
+async function refreshPrice() {
+    try {
+        const quote = await api('/gold');
+
+        setText('bid', fmt(quote.bid));
+        setText('ask', 'Ask: ' + fmt(quote.ask));
+        setText('symbolText', quote.symbol);
+
+        $('connectionDot').className = 'dot ok';
+        setText('connectionText', 'MT5 connected');
+
+    } catch (error) {
+        $('connectionDot').className = 'dot';
+        setText('connectionText', 'MT5 bridge offline');
+    }
+}
+
+
+// ---------------- CHART DATA ----------------
+
+async function refreshChart() {
+    const tf = $('timeframe').value;
+
+    const data = await api('/candles?timeframe=' + tf);
+
+    candles = data.candles || [];
+
+    setText('chartTf', tf);
+
+    drawChart();
+}
+
+
+// ---------------- ANALYSIS ----------------
+
+async function refreshAnalysis() {
+    const tf = $('timeframe').value;
+
+    const result = await api('/analysis?timeframe=' + tf);
+
+    displaySignal(result);
+
+    setText('analysisError', '');
+}
+
+
+// ---------------- MULTI TIMEFRAME ----------------
+
+async function refreshMulti() {
+    const result = await api('/multi');
+
+    for (const tf of ['M15', 'H1', 'H4']) {
+        const analysis = result.timeframes[tf];
+
+        setText('mtf' + tf, analysis.direction);
+
+        $('mtf' + tf).className =
+            colorSignal(analysis.direction);
+
+        setText(
+            'mtf' + tf + 'Score',
+            'Score ' + analysis.score + '/100'
+        );
+    }
+
+    setText(
+        'consensus',
+        result.consensus +
+        (result.aligned ? ' · aligned' : ' · mixed')
+    );
+
+    $('consensus').className =
+        colorSignal(result.consensus);
+}
+
+
+// ---------------- SIGNAL HISTORY ----------------
+
+async function refreshHistory() {
+    const rows = await api('/history');
+
+    if (!rows.length) {
+        $('history').innerHTML =
+            '<tr><td colspan="7" class="muted">No saved signals yet</td></tr>';
+        return;
+    }
+
+    $('history').innerHTML = rows.map(row => `
+        <tr>
+            <td>${new Date(row.created_at).toLocaleString()}</td>
+            <td>${row.timeframe || '--'}</td>
+            <td class="${colorSignal(row.direction)}">${row.direction || '--'}</td>
+            <td>${row.score ?? '--'}</td>
+            <td>${fmt(row.entry)}</td>
+            <td>${fmt(row.stop_loss)}</td>
+            <td>${fmt(row.take_profit)}</td>
+        </tr>
+    `).join('');
+}
+
+
+// ---------------- FULL REFRESH ----------------
+
+async function fullRefresh() {
+    $('getSignal').disabled = true;
+    setText('analysisError', '');
+
+    try {
+        await refreshPrice();
+        await refreshChart();
+        await refreshAnalysis();
+        await refreshMulti();
+        await refreshHistory();
+
+    } catch (error) {
+        setText('analysisError', error.message);
+
+    } finally {
+        $('getSignal').disabled = false;
+    }
+}
+
+
+// ---------------- DRAW CHART ----------------
+
+function drawChart() {
+    const canvas = $('chart');
+    const ctx = canvas.getContext('2d');
+
+    const rect = canvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+
+    canvas.width = Math.max(1, rect.width * dpr);
+    canvas.height = Math.max(1, rect.height * dpr);
+
+    ctx.scale(dpr, dpr);
+
+    const width = rect.width;
+    const height = rect.height;
+
+    ctx.clearRect(0, 0, width, height);
+
+    if (!candles.length) {
+        ctx.fillStyle = '#8e9bad';
+        ctx.fillText('Waiting for candle data…', 15, 25);
+        return;
+    }
+
+    const data = candles.slice(-90);
+
+    const high = Math.max(...data.map(c => c.high));
+    const low = Math.min(...data.map(c => c.low));
+
+    const padding = (high - low) * 0.08 || 1;
+
+    const top = 15;
+    const bottom = height - 25;
+    const plotHeight = bottom - top;
+
+    const min = low - padding;
+    const max = high + padding;
+
+    const step = width / data.length;
+
+    const y = price =>
+        bottom - (price - min) / (max - min) * plotHeight;
+
+    ctx.strokeStyle =
+        getComputedStyle(document.body)
+        .getPropertyValue('--line');
+
+    ctx.lineWidth = 1;
+
+    for (let k = 0; k < 5; k++) {
+        const yy = top + k * plotHeight / 4;
+
+        ctx.beginPath();
+        ctx.moveTo(0, yy);
+        ctx.lineTo(width, yy);
+        ctx.stroke();
+    }
+
+    // Candlesticks
+    data.forEach((candle, i) => {
+        const x = i * step + step / 2;
+
+        const bullish = candle.close >= candle.open;
+        const color = bullish ? '#21c58e' : '#f06b73';
+
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+
+        ctx.beginPath();
+        ctx.moveTo(x, y(candle.high));
+        ctx.lineTo(x, y(candle.low));
+        ctx.stroke();
+
+        const bodyHeight = Math.max(
+            1,
+            Math.abs(y(candle.open) - y(candle.close))
+        );
+
+        ctx.fillRect(
+            x - step * 0.28,
+            Math.min(y(candle.open), y(candle.close)),
+            step * 0.56,
+            bodyHeight
+        );
+    });
+
+    const closes = data.map(c => c.close);
+
+    function calculateEMA(period) {
+        const alpha = 2 / (period + 1);
+
+        let value = closes
+            .slice(0, period)
+            .reduce((sum, item) => sum + item, 0) / period;
+
+        const result = Array(period - 1).fill(null);
+        result.push(value);
+
+        for (let i = period; i < closes.length; i++) {
+            value = closes[i] * alpha + value * (1 - alpha);
+            result.push(value);
+        }
+
+        return result;
+    }
+
+    function drawLine(values, color) {
+        ctx.beginPath();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.5;
+
+        let started = false;
+
+        values.forEach((value, i) => {
+            if (value === null) return;
+
+            const x = i * step + step / 2;
+
+            if (!started) {
+                ctx.moveTo(x, y(value));
+                started = true;
+            } else {
+                ctx.lineTo(x, y(value));
+            }
+        });
+
+        ctx.stroke();
+    }
+
+    drawLine(calculateEMA(20), '#e8b84d');
+    drawLine(calculateEMA(50), '#68a9ff');
+
+    ctx.fillStyle =
+        getComputedStyle(document.body)
+        .getPropertyValue('--muted');
+
+    ctx.font = '10px Arial';
+
+    ctx.fillText(fmt(max), 4, 12);
+    ctx.fillText(fmt(min), 4, height - 7);
+}
+
+
+// ---------------- BUTTONS ----------------
+
+$('getSignal').addEventListener('click', fullRefresh);
+
+$('timeframe').addEventListener('change', fullRefresh);
+
+$('autoBtn').addEventListener('click', () => {
+    autoMode = !autoMode;
+
+    setText(
+        'autoBtn',
+        'LIVE AUTO: ' + (autoMode ? 'ON' : 'OFF')
+    );
+
+    if (autoMode) {
+        fullRefresh();
+        autoTimer = setInterval(fullRefresh, 15000);
+    } else {
+        clearInterval(autoTimer);
+        autoTimer = null;
+    }
+});
+
+$('notifyBtn').addEventListener('click', async () => {
+    if (!('Notification' in window)) {
+        alert('This browser does not support notifications.');
+        return;
+    }
+
+    const permission = await Notification.requestPermission();
+
+    setText(
+        'notifyBtn',
+        permission === 'granted'
+            ? 'Alerts Enabled'
+            : 'Enable Alerts'
+    );
+});
+
+$('themeBtn').addEventListener('click', () => {
+    const current =
+        document.documentElement.getAttribute('data-theme');
+
+    const next = current === 'dark' ? 'light' : 'dark';
+
+    document.documentElement.setAttribute('data-theme', next);
+
+    drawChart();
+});
+
+$('langBtn').addEventListener('click', () => {
+    lang = lang === 'en' ? 'kh' : 'en';
+
+    document.querySelectorAll('[data-en]').forEach(element => {
+        element.textContent = element.dataset[lang];
+    });
+});
+
+window.addEventListener('resize', drawChart);
+
+
+// Start dashboard
+fullRefresh();
+
+</script>
+</body>
+</html>
