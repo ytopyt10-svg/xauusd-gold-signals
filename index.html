@@ -23,10 +23,10 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:1440px;margin:aut
 </header>
 <section class="hero">
  <div><div class="eyebrow" data-en="Gold market overview" data-kh="ទិដ្ឋភាពទីផ្សារមាស">Gold market overview</div><h2 data-en="Trade with clarity." data-kh="ជួញដូរដោយភាពច្បាស់លាស់។">Trade with clarity.</h2><p data-en="A focused workspace for XAUUSD market analysis and trade planning." data-kh="ផ្ទាំងការងារសម្រាប់វិភាគទីផ្សារ XAUUSD និងរៀបចំផែនការជួញដូរ។">A focused workspace for XAUUSD market analysis and trade planning.</p></div>
- <div class="status"><span class="dot"></span><span data-en="Demo preview · data not connected" data-kh="ទម្រង់សាកល្បង · មិនទាន់ភ្ជាប់ទិន្នន័យ">Demo preview · data not connected</span></div>
+ <div class="status"><span class="dot" id="feedDot"></span><span id="goldFeedStatus" data-en="Connecting to local MT5..." data-kh="កំពុងភ្ជាប់ទៅ MT5 ក្នុងកុំព្យូទ័រ...">Connecting to local MT5...</span></div>
 </section>
 <section class="grid">
- <div class="card metric"><div class="label" data-en="Gold price (sample)" data-kh="តម្លៃមាស (គំរូ)">Gold price (sample)</div><div class="value">$2,650.40</div><div class="sub up">+0.42% <span data-en="illustrative only" data-kh="សម្រាប់បង្ហាញប៉ុណ្ណោះ">illustrative only</span></div></div>
+ <div class="card metric"><div class="label" data-en="Gold price · MT5 Bid" data-kh="តម្លៃមាស · MT5 Bid">Gold price · MT5 Bid</div><div class="value" id="goldBid">Loading...</div><div class="sub" id="goldAsk">Ask: --</div></div>
  <div class="card metric"><div class="label" data-en="Market bias" data-kh="ទិសដៅទីផ្សារ">Market bias</div><div class="value up" data-en="Bullish" data-kh="កំពុងឡើង">Bullish</div><div class="sub">H1 / H4 · Sample view</div></div>
  <div class="card metric"><div class="label" data-en="Active setups" data-kh="សញ្ញាកំពុងដំណើរការ">Active setups</div><div class="value">02</div><div class="sub" data-en="Example signals only" data-kh="សញ្ញាគំរូប៉ុណ្ណោះ">Example signals only</div></div>
  <div class="card metric"><div class="label" data-en="Risk profile" data-kh="កម្រិតហានិភ័យ">Risk profile</div><div class="value">1.0%</div><div class="sub" data-en="User-selected baseline" data-kh="កម្រិតមូលដ្ឋានដែលបានជ្រើស">User-selected baseline</div></div>
@@ -39,7 +39,7 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:1440px;margin:aut
    <path d="M0 175 L35 160 70 168 105 133 140 145 175 119 210 127 245 91 280 106 315 83 350 100 385 68 420 82 455 58 490 74 525 45 560 62 595 34 630 49 665 27 700 43 760 18" fill="none" stroke="#d9aa3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
    <g fill="var(--muted)" font-size="10"><text x="8" y="18">2,670</text><text x="8" y="68">2,660</text><text x="8" y="118">2,650</text><text x="8" y="168">2,640</text><text x="8" y="218">2,630</text></g>
   </svg>
-  <div class="chart-foot"><span class="legend"><i class="swatch"></i> XAUUSD (illustrative)</span><span>EMA 50 / 200 concept</span><span>Chart feed: not connected</span></div>
+  <div class="chart-foot"><span class="legend"><i class="swatch"></i> XAUUSD (illustrative)</span><span>EMA 50 / 200 concept</span><span data-en="Price feed: live MT5 · Chart: demo" data-kh="តម្លៃ៖ MT5 ផ្ទាល់ · ក្រាហ្វ៖ គំរូ">Price feed: live MT5 · Chart: demo</span></div>
  </div>
  <div class="card signals-card">
   <div class="section"><h3 data-en="Latest signal ideas" data-kh="គំនិតសញ្ញាចុងក្រោយ">Latest signal ideas</h3><span class="tag">SAMPLE</span></div>
@@ -57,21 +57,54 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:1440px;margin:aut
   <div class="label" data-en="Illustrative win rate" data-kh="អត្រាឈ្នះគំរូ">Illustrative win rate</div><div class="perf-big">62.5%</div><div class="bar"><span></span></div><div class="sub" data-en="Example only — no verified live or backtest results." data-kh="សម្រាប់បង្ហាញប៉ុណ្ណោះ — មិនទាន់មានលទ្ធផល Live ឬ Backtest ដែលបានផ្ទៀងផ្ទាត់។">Example only — no verified live or backtest results.</div>
   <div class="mini-stats"><div class="mini"><span class="label">Profit factor</span><b>1.42</b></div><div class="mini"><span class="label">Max drawdown</span><b>4.8%</b></div><div class="mini"><span class="label">Trades</span><b>40</b></div><div class="mini"><span class="label">Risk / trade</span><b>1%</b></div></div>
  </div>
- <div class="card notice"><b data-en="Important:" data-kh="ចំណាំសំខាន់៖">Important:</b> <span data-en="This is a front-end preview with sample figures, not live market data or trading signals. Connect a secure backend to Exness MT5 and validate the strategy with backtesting and demo trading before using real funds." data-kh="នេះជាគំរូផ្ទៃ Website ដែលប្រើតួលេខសាកល្បង មិនមែនទិន្នន័យទីផ្សារផ្ទាល់ ឬសញ្ញាជួញដូរពិតទេ។ ត្រូវភ្ជាប់ Backend ដែលមានសុវត្ថិភាពទៅ Exness MT5 និងសាកល្បង Backtest និង Demo មុនប្រើប្រាក់ពិត។">This is a front-end preview with sample figures, not live market data or trading signals. Connect a secure backend to Exness MT5 and validate the strategy with backtesting and demo trading before using real funds.</span></div>
+ <div class="card notice"><b data-en="Important:" data-kh="ចំណាំសំខាន់៖">Important:</b> <span data-en="Only the Bid/Ask quote is connected to MT5 in this version. The chart, signals, history and performance remain sample data. Keep MT5 and this PC running for the local feed. Do not use sample signals for real trades." data-kh="កំណែនេះភ្ជាប់តែតម្លៃ Bid/Ask ទៅ MT5 ប៉ុណ្ណោះ។ ក្រាហ្វ សញ្ញា ប្រវត្តិ និងលទ្ធផលនៅជាទិន្នន័យគំរូ។ ត្រូវបើក MT5 និងកុំព្យូទ័រដើម្បីឱ្យការភ្ជាប់ក្នុងម៉ាស៊ីនដំណើរការ។ កុំប្រើសញ្ញាគំរូសម្រាប់ជួញដូរប្រាក់ពិត។">Only the Bid/Ask quote is connected to MT5 in this version. The chart, signals, history and performance remain sample data. Keep MT5 and this PC running for the local feed. Do not use sample signals for real trades.</span></div>
 </section>
 <footer>© 2026 K-GOLD PRO · Built for XAUUSD analysis · Trading involves risk.</footer>
 </div>
-<div class="modal-bg" id="modal"><div class="modal"><button class="close" id="closeModal">×</button><h3 id="modalTitle">K-GOLD Account</h3><p id="modalDesc">Authentication is not connected yet. This preview does not collect or store passwords.</p><label class="label">Email</label><input class="field" type="email" placeholder="you@example.com" disabled><label class="label">Password</label><input class="field" type="password" placeholder="Connected in secure setup" disabled><button class="btn gold" style="width:100%" disabled>Authentication setup required</button></div></div>
+<div class="modal-bg" id="modal"><div class="modal"><button class="close" id="closeModal">×</button><h3 id="modalTitle">K-GOLD Account</h3><p id="modalDesc">Authentication is not connected yet.
+This preview does not collect or store passwords.</p><label class="label">Email</label><input class="field" type="email" placeholder="you@example.com" disabled><label class="label">Password</label><input class="field" type="password" placeholder="Connected in secure setup" disabled><button class="btn gold" style="width:100%" disabled>Authentication setup required</button></div></div>
 <script>
 const root=document.documentElement;
 const themeBtn=document.getElementById('themeBtn');
 themeBtn.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';});
-document.getElementById('langBtn').addEventListener('click',()=>{const kh=document.documentElement.lang!=='km';document.documentElement.lang=kh?'km':'en';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=kh?el.dataset.kh:el.dataset.en);});
+document.getElementById('langBtn').addEventListener('click',()=>{
+ const kh=document.documentElement.lang!=='km';
+ document.documentElement.lang=kh?'km':'en';
+ document.querySelectorAll('[data-en]').forEach(el=>{el.textContent=kh?el.dataset.kh:el.dataset.en;});
+});
 const modal=document.getElementById('modal');
 function openModal(title,desc){document.getElementById('modalTitle').textContent=title;document.getElementById('modalDesc').textContent=desc;modal.classList.add('show')}
 document.getElementById('loginBtn').addEventListener('click',()=>openModal('K-GOLD Login','Secure Email and Google authentication will be enabled after backend setup. This preview does not collect or store passwords.'));
 document.getElementById('adminBtn').addEventListener('click',()=>openModal('Admin Dashboard','Admin access requires a secure backend and role-based authentication. Never place admin passwords or API keys in public website code.'));
 document.getElementById('closeModal').addEventListener('click',()=>modal.classList.remove('show'));
 modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+
+async function updateGoldPrice(){
+ const bidEl=document.getElementById('goldBid');
+ const askEl=document.getElementById('goldAsk');
+ const statusEl=document.getElementById('goldFeedStatus');
+ const dot=document.getElementById('feedDot');
+ const kh=document.documentElement.lang==='km';
+ try{
+  const response=await fetch('http://127.0.0.1:5000/gold',{cache:'no-store'});
+  if(!response.ok) throw new Error('HTTP '+response.status);
+  const data=await response.json();
+  if(data.error) throw new Error(data.error);
+  bidEl.textContent=Number(data.bid).toFixed(2);
+  askEl.textContent='Ask: '+Number(data.ask).toFixed(2);
+  statusEl.textContent=kh?'ភ្ជាប់ MT5 រួច · '+data.symbol:'MT5 connected · '+data.symbol;
+  dot.style.background='var(--green)';
+  dot.style.boxShadow='0 0 12px var(--green)';
+ }catch(error){
+  bidEl.textContent='Unavailable';
+  askEl.textContent='Ask: --';
+  statusEl.textContent=kh?'មិនអាចភ្ជាប់ MT5 បាន':'MT5 connection failed';
+  dot.style.background='var(--red)';
+  dot.style.boxShadow='0 0 12px var(--red)';
+  console.error('K-GOLD MT5 feed:',error);
+ }
+}
+updateGoldPrice();
+setInterval(updateGoldPrice,5000);
 </script>
 </body></html>
