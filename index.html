@@ -3,42 +3,83 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>XAUUSD Gold Signals</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XAUUSD PRO</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d18;color:white;font-family:Arial,sans-serif}
-header{padding:22px;text-align:center;background:#111a2b;border-bottom:1px solid #c9a227}
-h1{color:#e8bd45;margin:0}
-main{max-width:850px;margin:30px auto;padding:15px}
-.card{background:#141f32;padding:22px;border-radius:14px;margin-bottom:18px;border:1px solid #293750}
-.price{font-size:30px;color:#e8bd45;font-weight:bold}
-.status{color:#35d69a}
-button{background:#e8bd45;border:0;padding:13px 20px;border-radius:8px;font-weight:bold;cursor:pointer}
-small{color:#aab5c7}
+body{margin:0;background:#080d18;color:#fff;font-family:Arial,sans-serif}
+header{text-align:center;padding:24px;background:#111a2b;border-bottom:1px solid #c8a344}
+h1{color:#e9bd50;margin:0}
+main{max-width:900px;margin:auto;padding:16px}
+.card{background:#141f32;border:1px solid #293b53;border-radius:14px;padding:20px;margin:15px 0}
+.price{font-size:32px;color:#e9bd50;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+button{background:#d9ad42;border:0;border-radius:8px;padding:12px 18px;font-weight:bold;cursor:pointer}
+select{background:#25354b;color:white;padding:10px;border-radius:8px}
+.green{color:#36d69a}.yellow{color:#e9bd50}
+small{color:#9eacc0}
 </style>
 </head>
 <body>
 <header>
-<h1>GOLD SIGNALS</h1>
-<p>XAUUSD Trading Dashboard</p>
+<h1> XAUUSD PRO </h1>
+<p>GOLD TRADING SIGNAL SYSTEM</p>
+<small>SCALPING + SWING | MANUAL APPROVAL</small>
 </header>
 <main>
 <div class="card">
 <h2>Gold Market</h2>
-<p>Symbol: XAUUSD</p>
-<div class="price">Market data loading...</div>
-<p class="status">Dashboard ready</p>
+<div class="price" id="price">Waiting for live data...</div>
+<small id="market">Live data not connected</small>
+</div>
+
+<div class="grid">
+<div class="card">
+<h2>SCALPING</h2>
+<p>Timeframe: 5M / 15M</p>
+<h3 class="yellow" id="scalp">WAIT</h3>
+<p>Confidence: <b>--</b></p>
 </div>
 <div class="card">
-<h2>Trading Signals</h2>
-<p>BUY / SELL analysis coming soon.</p>
-<p><small>Signals are educational, not financial advice.</small></p>
+<h2>SWING</h2>
+<p>Timeframe: 1H / 4H</p>
+<h3 class="yellow" id="swing">WAIT</h3>
+<p>Confidence: <b>--</b></p>
 </div>
+</div>
+
+<div class="card">
+<h2>Signal Settings</h2>
+<p>Minimum Confidence: 65%</p>
+<select id="mode">
+<option>Both</option>
+<option>Scalping</option>
+<option>Swing</option>
+</select>
+<p>Signal Status: <b class="yellow">WAITING FOR MARKET DATA</b></p>
+</div>
+
+<div class="card">
+<h2>Trade Management</h2>
+<p>Entry: --</p>
+<p>Stop Loss: --</p>
+<p>Take Profit 1: --</p>
+<p>Take Profit 2: --</p>
+<p>Take Profit 3: --</p>
+<p>Take Profit 4: --</p>
+<p>Take Profit 5: --</p>
+<small>No real trades are executed. Manual approval only.</small>
+</div>
+
 <div class="card">
 <h2>Risk Management</h2>
-<p>Always use a stop loss.</p>
-<p>Never risk money you cannot afford to lose.</p>
+<p>Suggested risk: 0.5% per trade</p>
+<p class="green">Capital protection enabled</p>
+</div>
+
+<div class="card">
+<h2>Signal History</h2>
+<p>Waiting for verified market data.</p>
 </div>
 </main>
 </body>
